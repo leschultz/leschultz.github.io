@@ -43,12 +43,13 @@ def main():
             raise ValueError("Expected a WOFF2 font")
         (ROOT / "assets/fonts/source-serif-4-latin-400.woff2").write_bytes(font)
 
-    with Image.open(ROOT / "img/profile.png") as portrait:
+    with Image.open(ROOT / "img/Graduation.jpg") as portrait:
         for width in (480, 800):
             resized = portrait.convert("RGB").resize((width, round(width * portrait.height / portrait.width)), Image.Resampling.LANCZOS)
             resized.save(assets / f"profile-{width}.webp", quality=84, method=6)
     with Image.open(ROOT / "img/graph.png") as image:
-        image.save(assets / "graph.webp", lossless=True, method=6)
+        image.thumbnail((960, 480), Image.Resampling.LANCZOS)
+        image.save(assets / "graph.webp", quality=90, method=6)
 
     icon = Image.new("RGB", (192, 192), "#172e36")
     draw = ImageDraw.Draw(icon)

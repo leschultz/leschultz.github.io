@@ -26,7 +26,7 @@ site. Preview through HTTP rather than opening HTML files directly.
 | `index.html` | Research profile, selected work, background, service, contact |
 | `publications/index.html` | Complete publication/manuscript archive |
 | `assets/css/site.css` | Responsive design, typography, print styles |
-| `assets/js/site.js` | Progressive mobile navigation and current footer year |
+| `assets/js/site.js` | Mobile navigation, publication search, citation copying, and footer year |
 | `assets/img/`, `assets/fonts/` | Local illustrations, optimized images, font |
 | `data/featured.json` | Selected publication IDs and plain-language summaries |
 | `data/publications.json` | Generated, versioned snapshot of the CV bibliography |
@@ -75,6 +75,9 @@ also form publication anchors, such as `/publications/#schultz_sputtering_2026`.
 
 The checked-in snapshot allows this site to be previewed, checked, and published
 independently of the CV checkout, with no network requests for content at runtime.
+The renderer extracts individual BibTeX records from the CV's multiline format
+(opening `@type{key,` and closing `}` at the start of their respective lines).
+BibTeX remains readable without JavaScript. Clipboard copying requires HTTPS or localhost.
 
 ## Verification
 
@@ -102,9 +105,9 @@ On a minimal Linux host, use `playwright install --with-deps chromium` to instal
 browser system libraries too. Checks cover:
 
 - Three pages at 320, 390, 768, 1024, 1440, and 1920 px.
-- axe WCAG A/AA and best-practice audits on mobile and desktop.
+- axe WCAG A/AA and best-practice audits in light and dark mode on mobile and desktop.
 - Keyboard/menu behavior, Escape, focus on resize, native anchor/history behavior.
-- Deep links and manuscript statuses, bibliography downloads, no-JavaScript content.
+- Deep links and manuscript statuses, search, citation copying, bibliography downloads, no-JavaScript content.
 - Reduced motion, print styling, missing resources, and JavaScript errors.
 
 The checker downloads a pinned axe-core 4.10.3 development script. For offline
@@ -121,7 +124,8 @@ The Source Serif 4 Latin font is self-hosted under the SIL Open Font License; se
 illustration is in `assets/img/research-map.svg` and depicts a schematic rather
 than measured data.
 
-The original portrait and research figures are in `img/`. Image derivatives and
+The electrolyte and sputtering SVGs are conceptual schematics. The portrait
+(`img/Graduation.jpg`) and full-size framework diagram are in `img/`. Image derivatives and
 the social-sharing preview can be regenerated with Pillow:
 
 ```sh

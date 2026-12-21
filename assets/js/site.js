@@ -62,3 +62,58 @@ if (menuButton && navigation) {
 document.querySelectorAll("[data-year]").forEach((element) => {
   element.textContent = String(new Date().getFullYear());
 });
+
+const search = document.querySelector("#paper-search");
+if (search) {
+  const controls = search.closest(".archive-search");
+  const entries = Array.from(document.querySelectorAll(".publication-entry"));
+  const searchable = entries.map(entry => Array.from(entry.children)
+    .filter(child => !child.classList.contains("citation-tools"))
+    .map(child => child.textContent).join(" ").toLowerCase());
+  const sections = document.querySelectorAll(".archive-section");
+  const filter = () => {
+    const terms = search.value.toLowerCase().trim().split(/\s+/);
+    let count = 0;
+    for (const [index, entry] of entries.entries()) {
+      entry.hidden = !terms.every(term => searchable[index].includes(term));
+      if (!entry.hidden) count++;
+    }
+    for (const section of sections) {
+      section.hidden = !section.querySelector(".publication-entry:not([hidden])");
+      document.querySelector(`.archive-nav a[href="#${section.id}"]`).hidden = section.hidden;
+    }
+    document.querySelector(".archive-nav").hidden = !count;
+    controls.querySelector("[role=status]").textContent = `${count} of ${entries.length} records`;
+  };
+  controls.hidden = false;
+  search.addEventListener("input", filter);
+  window.addEventListener("hashchange", () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.hidden) {
+      search.value = "";
+      filter();
+      target.scrollIntoView();
+    }
+  });
+  filter();
+}
+
+if (navigator.clipboard?.writeText) {
+  document.querySelectorAll(".bibtex").forEach(details => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Copy BibTeX";
+    button.setAttribute("aria-live", "polite");
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(details.querySelector("pre").textContent);
+        button.textContent = "Copied";
+      } catch {
+        details.open = true;
+        button.textContent = "Select citation to copy manually";
+      }
+      setTimeout(() => { button.textContent = "Copy BibTeX"; }, 2500);
+    });
+    details.after(button);
+  });
+}

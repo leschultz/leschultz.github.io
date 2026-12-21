@@ -70,10 +70,12 @@ def main():
                     assert_layout(page, width)
                     if width in (390, 1440):
                         page.add_script_tag(content=axe)
-                        result = page.evaluate("async () => await axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice']}})")
-                        violations = result["violations"]
-                        accessibility.append({"route": route, "width": width, "violations": violations})
-                        assert not violations, json.dumps({"route": route, "width": width, "violations": violations}, indent=2)
+                        for scheme in ("dark", "light"):
+                            page.emulate_media(color_scheme=scheme)
+                            result = page.evaluate("async () => await axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice']}})")
+                            audit = {"route": route, "width": width, "scheme": scheme, "violations": result["violations"]}
+                            accessibility.append(audit)
+                            assert not audit["violations"], json.dumps(audit, indent=2)
                         if args.screenshots:
                             name = "home" if route == "/" else route.strip("/").replace(".html", "")
                             page.screenshot(path=str(args.screenshots / f"{name}-{width}.png"), full_page=True)
@@ -112,6 +114,19 @@ def main():
             assert "Under review" in page.locator("#schultz_sputtering_2026").inner_text()
             assert "In preparation" in page.locator("#schultz_llzo_2026").inner_text()
             assert page.locator("#schultz_sputtering_2026").bounding_box()["y"] >= page.locator(".site-header").bounding_box()["height"]
+            search = page.locator("#paper-search")
+            search.fill("no matching paper")
+            assert not page.locator(".publication-entry:visible").count()
+            search.fill("2026 graph neural")
+            assert page.locator("#schultz_2026").is_visible()
+            search.fill("")
+            context.grant_permissions(["clipboard-read", "clipboard-write"])
+            paper = page.locator("#schultz_2026")
+            paper.get_by_role("button", name="Copy BibTeX").click()
+            paper.get_by_text("Copied", exact=True).wait_for()
+            assert page.evaluate("navigator.clipboard.readText()") == paper.locator("pre").text_content()
+            paper.locator(".bibtex summary").click()
+            assert_layout(page, 390)
             with page.expect_download() as download_info:
                 page.get_by_role("link", name="Download bibliography").click()
             assert download_info.value.suggested_filename == "publications.bib"
@@ -138,7 +153,7 @@ def main():
     finally:
         server.shutdown()
         server.server_close()
-    print("Browser checks passed: 18 responsive layouts; 6 axe audits; keyboard/menu/history; deep links; bibliography download; no-JS; reduced motion; print; no resource or JS errors.")
+    print(f"Browser checks passed: 18 responsive layouts; {len(accessibility)} axe audits; keyboard/menu/history; deep links; search; citation copy and download; no-JS; reduced motion; print; no resource or JS errors.")
 
 
 if __name__ == "__main__":

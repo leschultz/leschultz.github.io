@@ -58,8 +58,12 @@ def citation(paper):
     return escape(venue)
 
 
-def archive(data):
-    sections = []
+def archive(data, bibliography):
+    # The CV bibliography starts each entry on its own line, including non-paper records.
+    records = re.findall(r"^(@\w+\{([\w-]+),.*?^\})", bibliography.decode("utf-8"), re.M | re.S)
+    citations = {key: text for text, key in records}
+    summaries = {item["id"]: item["summary"] for item in featured_items()}
+    sections, articles = [], []
     for group, (heading, description) in GROUPS.items():
         entries = []
         for paper in data["publications"]:
@@ -79,18 +83,44 @@ def archive(data):
                 entry.append(f'  <p class="publication-citation">{details}</p>')
             if paper["doi"]:
                 entry.append(f'  <p class="publication-doi"><a href="{escape(paper["url"], quote=True)}">DOI: {escape(paper["doi"])}</a></p>')
+            key = paper["id"]
+            if key not in citations:
+                raise ValueError(f"Missing BibTeX entry: {key}")
+            if group == "journal":
+                articles.append({
+                    "@type": "ScholarlyArticle", "headline": paper["title"],
+                    "author": [{"@type": "Person", "name": a["name"]} for a in paper["authors"]],
+                    "datePublished": str(paper["year"]), "url": paper["url"],
+                    "isPartOf": {"@type": "Periodical", "name": paper["venue"]},
+                })
+            entry.append('  <div class="citation-tools">')
+            if key in summaries:
+                entry.append(f'    <details><summary>Summary</summary><p>{escape(summaries[key])}</p></details>')
+            if group == "preprint" and paper["doi"].startswith("10.48550/arXiv."):
+                arxiv = paper["doi"].removeprefix("10.48550/arXiv.")
+                entry.append(f'    <a href="https://arxiv.org/pdf/{escape(arxiv)}">Preprint PDF</a>')
+            if key in {"schultz_kde_2024", "schultz_2022"}:
+                entry.append('    <a href="/#software">Software &amp; data</a>')
+            entry.append(f'    <details class="bibtex"><summary>BibTeX</summary><pre>{escape(citations[key])}</pre></details>')
+            entry.append("  </div>")
             entry.append("</li>")
             entries.append("\n".join(entry))
         sections.append(f'<section class="archive-section" id="{group}" aria-labelledby="{group}-heading">\n'
                         f'<h2 id="{group}-heading">{heading}</h2>\n'
                         f'<p class="archive-description">{description}</p>\n'
                         '<ol class="publication-list">\n' + "\n".join(entries) + '\n</ol>\n</section>')
+    metadata = json.dumps({"@context": "https://schema.org", "@graph": articles}, ensure_ascii=False, indent=2)
+    sections.append('<script type="application/ld+json">' + metadata.replace("<", "\\u003c") + "</script>")
     return "\n".join(sections)
+
+
+def featured_items():
+    return json.loads((ROOT / "data/featured.json").read_text(encoding="utf-8"))
 
 
 def selected(data):
     by_id = {paper["id"]: paper for paper in data["publications"]}
-    featured = json.loads((ROOT / "data/featured.json").read_text(encoding="utf-8"))
+    featured = featured_items()
     entries = []
     for item in featured:
         if item["id"] not in by_id:
@@ -100,11 +130,12 @@ def selected(data):
             raise ValueError("The 'Ideas, in print' selection must contain published journal articles")
         entries.append(f'<li class="selected-publication">\n'
                        f'  <span class="publication-year">{paper["year"]}</span>\n'
-                       f'  <div><h3><a href="{escape(paper["url"], quote=True)}">{escape(paper["title"])}</a></h3>\n'
+                       f'  <div><h3><a href="{escape(paper["url"], quote=True)}">{escape(paper["title"])}'
+                       '<span class="publication-arrow" aria-hidden="true">↗</span></a></h3>\n'
                        f'    <p class="publication-authors">{author_list(paper)}.</p>\n'
                        f'    <p class="publication-venue">{escape(paper["venue"])}</p>\n'
                        f'    <p class="publication-summary">{escape(item["summary"])}</p></div>\n'
-                       '  <span class="publication-arrow" aria-hidden="true">↗</span>\n</li>')
+                       '</li>')
     return '<ol class="selected-publications">\n' + "\n".join(entries) + '\n</ol>'
 
 
@@ -121,7 +152,7 @@ def render_outputs(data, bibliography):
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     publications = (ROOT / "publications/index.html").read_text(encoding="utf-8")
     home = replace_block(home, "selected-publications", selected(data))
-    publications = replace_block(publications, "publication-archive", archive(data))
+    publications = replace_block(publications, "publication-archive", archive(data, bibliography))
     by_id = {paper["id"]: paper for paper in data["publications"]}
 
     def status(match):

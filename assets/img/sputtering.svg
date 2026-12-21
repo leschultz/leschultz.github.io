@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" width="360" height="180">
+  <defs>
+    <pattern id="layer" width="26" height="48" patternUnits="userSpaceOnUse">
+      <circle cx="13" cy="12" r="10" fill="#17666a"/>
+      <circle cx="13" cy="36" r="10" fill="#91bcb0"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#426868"/></marker>
+  </defs>
+  <rect width="360" height="180" fill="#fff"/>
+  <path fill="url(#layer)" d="M26 96h104v24h78V96h130v72H26z"/>
+  <g stroke="#426868" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M101 39l55 70"/>
+    <path stroke-dasharray="5 4" d="M170 107l17-72M190 108l74-53"/>
+  </g>
+  <circle cx="91" cy="26" r="12" fill="#ce8b43"/>
+  <g fill="#17666a"><circle cx="190" cy="21" r="10"/><circle cx="277" cy="46" r="10"/></g>
+</svg>
