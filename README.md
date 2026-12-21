@@ -122,7 +122,7 @@ GitHub Actions runs these checks and uploads visual-review artifacts.
 ## Images and fonts
 
 The Source Serif 4 Latin font is self-hosted under the SIL Open Font License; see
-`assets/fonts/LICENSE.txt`. Body text uses system fonts. The five WebP research
+`assets/fonts/LICENSE.txt`. Body text uses system fonts. The four WebP research
 illustrations in `assets/img/` are conceptual Blender renders, independent of the
 portrait and social card generator. They do not represent measured data. The portrait
 (`img/Graduation.jpg`) and full-size framework diagram are in `img/`. Image derivatives and
