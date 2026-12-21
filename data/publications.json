@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_sha256": "ccaab4212edd06272aa120684e9e1977b124c2cb0d03d666ef5c0f52066ddc21",
+  "source_sha256": "ce376a27f9029d9978f6de84c9fe0ea54656f4c783847117587e63a28b3b0049",
   "publications": [
     {
       "id": "schultz_2026",
@@ -38,6 +38,187 @@
       "url": "https://doi.org/10.1039/D5TA09133K",
       "status": "Published",
       "note": ""
+    },
+    {
+      "id": "schultz_sputtering_2026",
+      "category": "journal",
+      "title": "Atomistically resolved surface binding energies for Mo–S systems: Implications for sputter yield and film deposition modeling",
+      "authors": [
+        {
+          "name": "Lane E. Schultz",
+          "is_owner": true
+        },
+        {
+          "name": "Alex J. Mings",
+          "is_owner": false
+        },
+        {
+          "name": "Melissa L. Meyerson",
+          "is_owner": false
+        },
+        {
+          "name": "Nathan Jackson",
+          "is_owner": false
+        },
+        {
+          "name": "David P. Adams",
+          "is_owner": false
+        },
+        {
+          "name": "Rémi Dingreville",
+          "is_owner": false
+        }
+      ],
+      "year": 2026,
+      "venue": "Materials & Design",
+      "volume": "272",
+      "issue": "",
+      "pages": "",
+      "article_number": "117652",
+      "doi": "10.1016/j.matdes.2026.117652",
+      "url": "https://doi.org/10.1016/j.matdes.2026.117652",
+      "status": "Published",
+      "note": ""
+    },
+    {
+      "id": "schultz_llzo_2026",
+      "category": "manuscript",
+      "title": "Accelerating LLZO–Polymer Composite Electrolyte Microstructure Screening Through Multi-Objective Bayesian Optimization",
+      "authors": [
+        {
+          "name": "Lane E. Schultz",
+          "is_owner": true
+        },
+        {
+          "name": "Scott Q. Monismith",
+          "is_owner": false
+        },
+        {
+          "name": "Noah M. Francis",
+          "is_owner": false
+        },
+        {
+          "name": "Josey D. McBrayer",
+          "is_owner": false
+        },
+        {
+          "name": "Rémi Dingreville",
+          "is_owner": false
+        }
+      ],
+      "year": 2026,
+      "venue": "",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "article_number": "",
+      "doi": "",
+      "url": "",
+      "status": "In preparation",
+      "note": "In preparation"
+    },
+    {
+      "id": "jacobs2026kolmogorovarnoldnetworksappliedmaterials",
+      "category": "preprint",
+      "title": "Kolmogorov-Arnold Networks Applied to Materials Property Prediction",
+      "authors": [
+        {
+          "name": "Ryan Jacobs",
+          "is_owner": false
+        },
+        {
+          "name": "Lane E. Schultz",
+          "is_owner": true
+        },
+        {
+          "name": "Dane Morgan",
+          "is_owner": false
+        }
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "article_number": "",
+      "doi": "10.48550/arXiv.2601.20097",
+      "url": "https://doi.org/10.48550/arXiv.2601.20097",
+      "status": "Preprint",
+      "note": "Preprint"
+    },
+    {
+      "id": "presentation_EMC_2026",
+      "category": "presentations",
+      "authors": [
+        {
+          "name": "Lane E. Schultz",
+          "is_owner": true
+        },
+        {
+          "name": "Nickolas Gantzler",
+          "is_owner": false
+        },
+        {
+          "name": "N. Scott Bobbitt",
+          "is_owner": false
+        },
+        {
+          "name": "Dorina F. Sava Gallis",
+          "is_owner": false
+        },
+        {
+          "name": "Rémi Dingreville",
+          "is_owner": false
+        }
+      ],
+      "title": "GNNs for Selection of Optimal Metal–Organic Frameworks",
+      "year": 2026,
+      "venue": "Electronic Materials Conference",
+      "status": "Conference presentation",
+      "note": "Ann Arbor, MI",
+      "doi": "",
+      "url": "",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "article_number": ""
+    },
+    {
+      "id": "presentation_TMS_2026",
+      "category": "presentations",
+      "authors": [
+        {
+          "name": "Lane E. Schultz",
+          "is_owner": true
+        },
+        {
+          "name": "Nickolas Gantzler",
+          "is_owner": false
+        },
+        {
+          "name": "N. Scott Bobbitt",
+          "is_owner": false
+        },
+        {
+          "name": "Dorina F. Sava Gallis",
+          "is_owner": false
+        },
+        {
+          "name": "Rémi Dingreville",
+          "is_owner": false
+        }
+      ],
+      "title": "GNNs for Selection of Optimal Metal–Organic Frameworks",
+      "year": 2026,
+      "venue": "TMS 2026, The Minerals, Metals & Materials Society",
+      "status": "Conference presentation",
+      "note": "San Diego, CA",
+      "doi": "",
+      "url": "",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "article_number": ""
     },
     {
       "id": "schultz_kde_2024",
@@ -186,6 +367,43 @@
       "url": "https://doi.org/10.1021/acs.chemmater.4c03163",
       "status": "Published",
       "note": ""
+    },
+    {
+      "id": "poster_CLSAC_2025",
+      "category": "presentations",
+      "authors": [
+        {
+          "name": "Lane E. Schultz",
+          "is_owner": true
+        },
+        {
+          "name": "Nickolas Gantzler",
+          "is_owner": false
+        },
+        {
+          "name": "N. Scott Bobbitt",
+          "is_owner": false
+        },
+        {
+          "name": "Dorina F. Sava Gallis",
+          "is_owner": false
+        },
+        {
+          "name": "Rémi Dingreville",
+          "is_owner": false
+        }
+      ],
+      "title": "Graph Neural Network-Driven Multi-Objective Bayesian Optimization for Discovering Metal-Organic Frameworks with Optimal Separation Performance",
+      "year": 2025,
+      "venue": "Chesapeake Large Scale Analytics Conference",
+      "status": "Poster",
+      "note": "Annapolis, MD",
+      "doi": "",
+      "url": "",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "article_number": ""
     },
     {
       "id": "jacobs_2024",
@@ -340,6 +558,220 @@
       "url": "https://doi.org/10.21105/joss.05467",
       "status": "Published",
       "note": ""
+    },
+    {
+      "id": "jacobs2024regressionlargelanguagemodels",
+      "category": "preprint",
+      "title": "Regression with Large Language Models for Materials and Molecular Property Prediction",
+      "authors": [
+        {
+          "name": "Ryan Jacobs",
+          "is_owner": false
+        },
+        {
+          "name": "Maciej P. Polak",
+          "is_owner": false
+        },
+        {
+          "name": "Lane E. Schultz",
+          "is_owner": true
+        },
+        {
+          "name": "Hamed Mahdavi",
+          "is_owner": false
+        },
+        {
+          "name": "Vasant Honavar",
+          "is_owner": false
+        },
+        {
+          "name": "Dane Morgan",
+          "is_owner": false
+        }
+      ],
+      "year": 2024,
+      "venue": "arXiv",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "article_number": "",
+      "doi": "10.48550/arXiv.2409.06080",
+      "url": "https://doi.org/10.48550/arXiv.2409.06080",
+      "status": "Preprint",
+      "note": "Preprint; revised April 2026"
+    },
+    {
+      "id": "meng_ecs_2024",
+      "category": "abstract",
+      "authors": [
+        {
+          "name": "Jun Meng",
+          "is_owner": false
+        },
+        {
+          "name": "Md Sariful Sheikh",
+          "is_owner": false
+        },
+        {
+          "name": "Lane Schultz",
+          "is_owner": true
+        },
+        {
+          "name": "William O. Nachlas",
+          "is_owner": false
+        },
+        {
+          "name": "Ryan Jacobs",
+          "is_owner": false
+        },
+        {
+          "name": "Jian Liu",
+          "is_owner": false
+        },
+        {
+          "name": "Dane Morgan",
+          "is_owner": false
+        }
+      ],
+      "title": "Ultra-Fast Oxygen Conduction through Vacancy-Mediated Mechanism in Sillén Oxychlorides",
+      "year": 2024,
+      "venue": "ECS Meeting Abstracts MA2024-02(48), 3299",
+      "status": "Conference abstract",
+      "note": "",
+      "doi": "10.1149/MA2024-02483299mtgabs",
+      "url": "https://doi.org/10.1149/MA2024-02483299mtgabs",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "article_number": ""
+    },
+    {
+      "id": "domain_software_2024",
+      "category": "resources",
+      "authors": [
+        {
+          "name": "Dane Morgan",
+          "is_owner": false
+        },
+        {
+          "name": "Lane Schultz",
+          "is_owner": true
+        },
+        {
+          "name": "Yiqi Wang",
+          "is_owner": false
+        },
+        {
+          "name": "Ryan Jacobs",
+          "is_owner": false
+        }
+      ],
+      "title": "Data for “A General Approach for Determining Applicability Domain of Machine Learning Models”",
+      "year": 2024,
+      "venue": "Figshare (software)",
+      "status": "Research resource",
+      "note": "",
+      "doi": "10.6084/m9.figshare.25898017",
+      "url": "https://doi.org/10.6084/m9.figshare.25898017",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "article_number": ""
+    },
+    {
+      "id": "cooling_data_2024",
+      "category": "resources",
+      "authors": [
+        {
+          "name": "Dane Morgan",
+          "is_owner": false
+        },
+        {
+          "name": "Lane Schultz",
+          "is_owner": true
+        },
+        {
+          "name": "Benjamin Afflerbach",
+          "is_owner": false
+        }
+      ],
+      "title": "Data for “Machine Learning Metallic Glass Critical Cooling Rates Through Elemental and Molecular Simulation Based Featurization”",
+      "year": 2024,
+      "venue": "Figshare (dataset)",
+      "status": "Research resource",
+      "note": "",
+      "doi": "10.6084/m9.figshare.26142382",
+      "url": "https://doi.org/10.6084/m9.figshare.26142382",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "article_number": ""
+    },
+    {
+      "id": "ensemble_models_2024",
+      "category": "resources",
+      "authors": [
+        {
+          "name": "Vidit Agrawal",
+          "is_owner": false
+        },
+        {
+          "name": "Shixin Zhang",
+          "is_owner": false
+        },
+        {
+          "name": "Lane Schultz",
+          "is_owner": true
+        },
+        {
+          "name": "Dane Morgan",
+          "is_owner": false
+        }
+      ],
+      "title": "Accelerating Ensemble Error Bar Prediction with Single Model Fits",
+      "year": 2024,
+      "venue": "Zenodo (models and data)",
+      "status": "Research resource",
+      "note": "",
+      "doi": "10.5281/zenodo.10934014",
+      "url": "https://doi.org/10.5281/zenodo.10934014",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "article_number": ""
+    },
+    {
+      "id": "meng_ecs_2023",
+      "category": "abstract",
+      "authors": [
+        {
+          "name": "Jun Meng",
+          "is_owner": false
+        },
+        {
+          "name": "Lane Schultz",
+          "is_owner": true
+        },
+        {
+          "name": "Ryan Jacobs",
+          "is_owner": false
+        },
+        {
+          "name": "Dane Morgan",
+          "is_owner": false
+        }
+      ],
+      "title": "Discovery of New Fast Oxygen Conductors: Bi₂MO₄x (M = rare earth, X = halogen) Via Unsupervised Machine Learning",
+      "year": 2023,
+      "venue": "ECS Meeting Abstracts MA2023-01(40), 2783",
+      "status": "Conference abstract",
+      "note": "",
+      "doi": "10.1149/MA2023-01402783mtgabs",
+      "url": "https://doi.org/10.1149/MA2023-01402783mtgabs",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "article_number": ""
     },
     {
       "id": "schultz_2022",
@@ -522,6 +954,35 @@
       "note": ""
     },
     {
+      "id": "schultz_presentation_2021",
+      "category": "presentations",
+      "authors": [
+        {
+          "name": "Lane E. Schultz",
+          "is_owner": true
+        },
+        {
+          "name": "Benjamin T. Afflerbach",
+          "is_owner": false
+        },
+        {
+          "name": "Dane Morgan",
+          "is_owner": false
+        }
+      ],
+      "title": "Molecular Dynamic Characteristic Temperatures for Predicting Metallic Glass Forming Ability",
+      "year": 2021,
+      "venue": "Materials Science & Technology",
+      "status": "Conference presentation",
+      "note": "Columbus, OH",
+      "doi": "",
+      "url": "",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "article_number": ""
+    },
+    {
       "id": "janqi_2020",
       "category": "journal",
       "title": "Microalloying effect in ternary Al-Sm-X (X=Ag, Au, Cu) metallic glasses studied by ab initio molecular dynamics",
@@ -575,6 +1036,72 @@
       "note": ""
     },
     {
+      "id": "glass_model_2020",
+      "category": "resources",
+      "authors": [
+        {
+          "name": "Lane Schultz",
+          "is_owner": true
+        },
+        {
+          "name": "Benjamin Afflerbach",
+          "is_owner": false
+        },
+        {
+          "name": "Carter Francis",
+          "is_owner": false
+        },
+        {
+          "name": "Izabela Szlufarska",
+          "is_owner": false
+        },
+        {
+          "name": "Dane Morgan",
+          "is_owner": false
+        }
+      ],
+      "title": "Experimental Exploration of Characteristic Temperature Contributions to Metallic Glass Forming Ability",
+      "year": 2020,
+      "venue": "Materials Data Facility (model)",
+      "status": "Research resource",
+      "note": "",
+      "doi": "10.18126/xfnn-ljgl",
+      "url": "https://doi.org/10.18126/xfnn-ljgl",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "article_number": ""
+    },
+    {
+      "id": "schultz_presentation_2020",
+      "category": "presentations",
+      "authors": [
+        {
+          "name": "Lane E. Schultz",
+          "is_owner": true
+        },
+        {
+          "name": "Benjamin T. Afflerbach",
+          "is_owner": false
+        },
+        {
+          "name": "Dane Morgan",
+          "is_owner": false
+        }
+      ],
+      "title": "Molecular Dynamics Features for Predicting Metallic Glass Critical Casting Thickness",
+      "year": 2020,
+      "venue": "Virtual Materials Research Society Spring/Fall Meeting & Exhibit",
+      "status": "Conference presentation",
+      "note": "",
+      "doi": "",
+      "url": "",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "article_number": ""
+    },
+    {
       "id": "halls_2018",
       "category": "journal",
       "title": "Quantitative 10–50 kHz X-ray radiography of liquid spray distributions using a rotating-anode tube source",
@@ -618,154 +1145,6 @@
       "url": "https://doi.org/10.1016/j.ijmultiphaseflow.2018.07.014",
       "status": "Published",
       "note": ""
-    },
-    {
-      "id": "schultz_llzo_2026",
-      "category": "manuscript",
-      "title": "Accelerating LLZO–Polymer Composite Electrolyte Microstructure Screening Through Multi-Objective Bayesian Optimization",
-      "authors": [
-        {
-          "name": "Lane E. Schultz",
-          "is_owner": true
-        },
-        {
-          "name": "Scott Q. Monismith",
-          "is_owner": false
-        },
-        {
-          "name": "Noah M. Francis",
-          "is_owner": false
-        },
-        {
-          "name": "Josey D. McBrayer",
-          "is_owner": false
-        },
-        {
-          "name": "Rémi Dingreville",
-          "is_owner": false
-        }
-      ],
-      "year": 2026,
-      "venue": "",
-      "volume": "",
-      "issue": "",
-      "pages": "",
-      "article_number": "",
-      "doi": "",
-      "url": "",
-      "status": "In preparation",
-      "note": "In preparation"
-    },
-    {
-      "id": "schultz_sputtering_2026",
-      "category": "manuscript",
-      "title": "Atomistically Resolved Surface Binding Energies for Mo–S Systems: Implications for Sputter Yield and Film Deposition Modeling",
-      "authors": [
-        {
-          "name": "Lane E. Schultz",
-          "is_owner": true
-        },
-        {
-          "name": "Alex J. Mings",
-          "is_owner": false
-        },
-        {
-          "name": "Melissa L. Meyerson",
-          "is_owner": false
-        },
-        {
-          "name": "Nathan Jackson",
-          "is_owner": false
-        },
-        {
-          "name": "David P. Adams",
-          "is_owner": false
-        },
-        {
-          "name": "Rémi Dingreville",
-          "is_owner": false
-        }
-      ],
-      "year": 2026,
-      "venue": "",
-      "volume": "",
-      "issue": "",
-      "pages": "",
-      "article_number": "",
-      "doi": "",
-      "url": "",
-      "status": "Under review",
-      "note": "Under review"
-    },
-    {
-      "id": "jacobs2026kolmogorovarnoldnetworksappliedmaterials",
-      "category": "preprint",
-      "title": "Kolmogorov-Arnold Networks Applied to Materials Property Prediction",
-      "authors": [
-        {
-          "name": "Ryan Jacobs",
-          "is_owner": false
-        },
-        {
-          "name": "Lane E. Schultz",
-          "is_owner": true
-        },
-        {
-          "name": "Dane Morgan",
-          "is_owner": false
-        }
-      ],
-      "year": 2026,
-      "venue": "arXiv",
-      "volume": "",
-      "issue": "",
-      "pages": "",
-      "article_number": "",
-      "doi": "10.48550/arXiv.2601.20097",
-      "url": "https://doi.org/10.48550/arXiv.2601.20097",
-      "status": "Preprint",
-      "note": "Preprint"
-    },
-    {
-      "id": "jacobs2024regressionlargelanguagemodels",
-      "category": "preprint",
-      "title": "Regression with Large Language Models for Materials and Molecular Property Prediction",
-      "authors": [
-        {
-          "name": "Ryan Jacobs",
-          "is_owner": false
-        },
-        {
-          "name": "Maciej P. Polak",
-          "is_owner": false
-        },
-        {
-          "name": "Lane E. Schultz",
-          "is_owner": true
-        },
-        {
-          "name": "Hamed Mahdavi",
-          "is_owner": false
-        },
-        {
-          "name": "Vasant Honavar",
-          "is_owner": false
-        },
-        {
-          "name": "Dane Morgan",
-          "is_owner": false
-        }
-      ],
-      "year": 2024,
-      "venue": "arXiv",
-      "volume": "",
-      "issue": "",
-      "pages": "",
-      "article_number": "",
-      "doi": "10.48550/arXiv.2409.06080",
-      "url": "https://doi.org/10.48550/arXiv.2409.06080",
-      "status": "Preprint",
-      "note": "Preprint; revised April 2026"
     },
     {
       "id": "schultz_2018",
@@ -844,6 +1223,39 @@
       "url": "https://doi.org/10.1109/OCEANS.2016.7761392",
       "status": "Conference paper",
       "note": ""
+    },
+    {
+      "id": "schultz_surf_2016",
+      "category": "presentations",
+      "authors": [
+        {
+          "name": "Lane E. Schultz",
+          "is_owner": true
+        },
+        {
+          "name": "Wilbert C. Slowman",
+          "is_owner": false
+        },
+        {
+          "name": "Terrence R. Meyer",
+          "is_owner": false
+        },
+        {
+          "name": "Mikhail N. Slipchenko",
+          "is_owner": false
+        }
+      ],
+      "title": "Optimization of a High-Speed X-Ray Imaging System for Studying Sprays",
+      "year": 2016,
+      "venue": "Purdue University, Summer Undergraduate Research Fellowship Symposium",
+      "status": "Presentation",
+      "note": "West Lafayette, IN",
+      "doi": "",
+      "url": "https://docs.lib.purdue.edu/surf/2016/presentations/113",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "article_number": ""
     }
   ]
 }

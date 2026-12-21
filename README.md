@@ -55,7 +55,9 @@ python3 scripts/sync_publications.py --cv /path/to/curriculum_vitae
 This requires Python 3 and Biber. It exports metadata from the CV, copies the
 bibliography, updates research-project status badges, and regenerates the archive
 and selected-publication HTML. The entire snapshot is validated before files are
-written. A source hash keeps the BibTeX and JSON copies consistent.
+written. A source hash keeps the BibTeX and JSON copies consistent. The website also
+imports `@misc` records for abstracts, software and data, and talks and posters.
+New venue types may need a classification in `scripts/sync_publications.py`.
 
 To check cross-repository consistency without changing files:
 
@@ -120,11 +122,9 @@ GitHub Actions runs these checks and uploads visual-review artifacts.
 ## Images and fonts
 
 The Source Serif 4 Latin font is self-hosted under the SIL Open Font License; see
-`assets/fonts/LICENSE.txt`. Body text uses system fonts. The conceptual research
-illustration is in `assets/img/research-map.svg` and depicts a schematic rather
-than measured data.
-
-The electrolyte and sputtering SVGs are conceptual schematics. The portrait
+`assets/fonts/LICENSE.txt`. Body text uses system fonts. The five WebP research
+illustrations in `assets/img/` are conceptual Blender renders, independent of the
+portrait and social card generator. They do not represent measured data. The portrait
 (`img/Graduation.jpg`) and full-size framework diagram are in `img/`. Image derivatives and
 the social-sharing preview can be regenerated with Pillow:
 

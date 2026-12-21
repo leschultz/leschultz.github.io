@@ -10,7 +10,7 @@ from pathlib import Path
 import subprocess
 from urllib.request import urlopen
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 FONT_URL = "https://fonts.gstatic.com/s/sourceserif4/v15/vEFy2_tTDB4M7-auWDN0ahZJW3IX2ih5nk3AucvUHf6OAVIJmeUDygwjihdqnhtdDg.woff2"
@@ -44,12 +44,13 @@ def main():
         (ROOT / "assets/fonts/source-serif-4-latin-400.woff2").write_bytes(font)
 
     with Image.open(ROOT / "img/Graduation.jpg") as portrait:
+        portrait = ImageOps.autocontrast(portrait.convert("RGB"), cutoff=0.2, preserve_tone=True)
+        portrait = ImageEnhance.Color(portrait).enhance(0.87)
+        portrait.crop((290, 0, 640, 350)).resize((288, 288), Image.Resampling.LANCZOS).save(
+            assets / "headshot.webp", quality=90, method=6)
         for width in (480, 800):
             resized = portrait.convert("RGB").resize((width, round(width * portrait.height / portrait.width)), Image.Resampling.LANCZOS)
             resized.save(assets / f"profile-{width}.webp", quality=84, method=6)
-    with Image.open(ROOT / "img/graph.png") as image:
-        image.thumbnail((960, 480), Image.Resampling.LANCZOS)
-        image.save(assets / "graph.webp", quality=90, method=6)
 
     icon = Image.new("RGB", (192, 192), "#172e36")
     draw = ImageDraw.Draw(icon)
@@ -66,18 +67,15 @@ def main():
     draw.rectangle((0, 0, 1200, 8), fill="#17666a")
     draw.text((62, 64), "MATERIALS SCIENCE × MACHINE LEARNING", font=small, fill="#17666a")
     draw.text((57, 125), "Lane Enrique\nSchultz.", font=serif, spacing=0, fill="#172e36")
-    draw.text((62, 350), "Connecting structure, models,\nand materials discovery.", font=sans, spacing=10, fill="#53666b")
+    draw.text((62, 350), "Computational materials science\nat Sandia National Laboratories", font=sans, spacing=10, fill="#53666b")
     draw.line((62, 518, 1138, 518), fill="#d4dcd5", width=2)
     draw.text((62, 550), "LANE E. SCHULTZ, Ph.D.", font=small, fill="#17666a")
     draw.text((906, 550), "leschultz.github.io", font=small, fill="#17666a")
-    points = [(915, 90), (1045, 165), (1045, 315), (915, 390), (785, 315), (785, 165), (915, 240)]
-    for a, b in ((0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 0), (0, 6), (1, 6), (2, 6), (3, 6), (4, 6), (5, 6)):
-        draw.line((*points[a], *points[b]), fill="#80a591", width=3)
-    for index, (x, y) in enumerate(points):
-        radius = 23 if index == 6 else 14
-        draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill="#ae7941" if index == 6 else "#17666a")
+    with Image.open(assets / "framework.webp") as model:
+        lattice = model.convert("RGBA").resize((480, 480), Image.Resampling.LANCZOS)
+        image.paste(lattice, (645, 20), lattice)
     image.save(assets / "social-card.png", optimize=True)
-    print("Prepared responsive portraits, research figure, icons, and social preview.")
+    print("Prepared responsive portraits, icon, and social preview.")
 
 
 if __name__ == "__main__":

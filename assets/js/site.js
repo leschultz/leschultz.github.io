@@ -67,7 +67,7 @@ const search = document.querySelector("#paper-search");
 if (search) {
   const controls = search.closest(".archive-search");
   const entries = Array.from(document.querySelectorAll(".publication-entry"));
-  const searchable = entries.map(entry => Array.from(entry.children)
+  const searchable = entries.map(entry => entry.closest("section").querySelector("h2").textContent.toLowerCase() + " " + Array.from(entry.children)
     .filter(child => !child.classList.contains("citation-tools"))
     .map(child => child.textContent).join(" ").toLowerCase());
   const sections = document.querySelectorAll(".archive-section");
@@ -79,8 +79,10 @@ if (search) {
       if (!entry.hidden) count++;
     }
     for (const section of sections) {
-      section.hidden = !section.querySelector(".publication-entry:not([hidden])");
-      document.querySelector(`.archive-nav a[href="#${section.id}"]`).hidden = section.hidden;
+      const matches = section.querySelectorAll(".publication-entry:not([hidden])").length;
+      const link = document.querySelector(`.archive-nav a[href="#${section.id}"]`);
+      section.hidden = link.hidden = !matches;
+      link.querySelector("span").textContent = `(${matches})`;
     }
     document.querySelector(".archive-nav").hidden = !count;
     controls.querySelector("[role=status]").textContent = `${count} of ${entries.length} records`;

@@ -1,5 +1,9 @@
 [
   {
+    "id": "schultz_sputtering_2026",
+    "summary": "How the energy needed to dislodge individual atoms from molybdenum–sulfur surfaces affects predictions of sputtering and thin-film growth."
+  },
+  {
     "id": "schultz_2026",
     "summary": "Graph neural networks and multi-objective Bayesian optimization for screening metal–organic frameworks with favorable separation performance."
   },

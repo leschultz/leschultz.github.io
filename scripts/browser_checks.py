@@ -111,7 +111,7 @@ def main():
             assert menu.get_attribute("aria-expanded") == "false"
 
             page.goto(base + "/publications/#schultz_sputtering_2026", wait_until="networkidle")
-            assert "Under review" in page.locator("#schultz_sputtering_2026").inner_text()
+            assert "Materials & Design" in page.locator("#schultz_sputtering_2026").inner_text()
             assert "In preparation" in page.locator("#schultz_llzo_2026").inner_text()
             assert page.locator("#schultz_sputtering_2026").bounding_box()["y"] >= page.locator(".site-header").bounding_box()["height"]
             search = page.locator("#paper-search")

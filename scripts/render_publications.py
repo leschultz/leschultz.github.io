@@ -13,7 +13,10 @@ GROUPS = {
     "journal": ("Journal articles", "Citations use the final journal-issue year where available."),
     "manuscript": ("Manuscripts", "Ongoing work, with the current status shown for each manuscript."),
     "preprint": ("Preprints", "Publicly available research manuscripts on arXiv."),
-    "conference": ("Conference proceedings", "Papers published in conference proceedings. Presentations and posters are also listed in the CV."),
+    "conference": ("Conference proceedings", "Full papers published in conference proceedings."),
+    "abstract": ("Conference abstracts", "Published meeting abstracts."),
+    "resources": ("Software & datasets", "Archived software, datasets, and trained models."),
+    "presentations": ("Presentations & posters", "Conference talks, symposium presentations, and posters."),
 }
 
 
@@ -31,7 +34,9 @@ def validate(data, bibliography):
             raise ValueError(f"Incomplete publication: {paper['id']}")
         if not isinstance(paper["year"], int) or not all(a["name"] for a in paper["authors"]):
             raise ValueError(f"Invalid year or author list: {paper['id']}")
-        if paper["url"] and paper["url"] != f"https://doi.org/{paper['doi']}":
+        if paper["doi"] and paper["url"] != f"https://doi.org/{paper['doi']}":
+            raise ValueError(f"Unexpected DOI link: {paper['id']}")
+        if paper["url"] and not paper["url"].startswith("https://"):
             raise ValueError(f"Unexpected publication URL: {paper['id']}")
         if paper["category"] == "manuscript" and paper["status"] not in {"Under review", "In preparation", "Submitted", "Accepted"}:
             raise ValueError(f"Unknown manuscript status: {paper['id']}")
@@ -62,6 +67,9 @@ def archive(data, bibliography):
     # The CV bibliography starts each entry on its own line, including non-paper records.
     records = re.findall(r"^(@\w+\{([\w-]+),.*?^\})", bibliography.decode("utf-8"), re.M | re.S)
     citations = {key: text for text, key in records}
+    missing = citations.keys() - {p["id"] for p in data["publications"]}
+    if missing:
+        raise ValueError(f"Bibliography contains unlisted records: {sorted(missing)}")
     summaries = {item["id"]: item["summary"] for item in featured_items()}
     sections, articles = [], []
     for group, (heading, description) in GROUPS.items():
@@ -99,6 +107,8 @@ def archive(data, bibliography):
             if group == "preprint" and paper["doi"].startswith("10.48550/arXiv."):
                 arxiv = paper["doi"].removeprefix("10.48550/arXiv.")
                 entry.append(f'    <a href="https://arxiv.org/pdf/{escape(arxiv)}">Preprint PDF</a>')
+            if key == "schultz_2026":
+                entry.append('    <a href="/img/graph.png">Learning workflow (PNG)</a>')
             if key in {"schultz_kde_2024", "schultz_2022"}:
                 entry.append('    <a href="/#software">Software &amp; data</a>')
             entry.append(f'    <details class="bibtex"><summary>BibTeX</summary><pre>{escape(citations[key])}</pre></details>')
@@ -152,7 +162,10 @@ def render_outputs(data, bibliography):
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     publications = (ROOT / "publications/index.html").read_text(encoding="utf-8")
     home = replace_block(home, "selected-publications", selected(data))
-    publications = replace_block(publications, "publication-archive", archive(data, bibliography))
+    navigation = "\n".join(
+        f'<a href="#{group}">{escape(heading)} <span>({sum(p["category"] == group for p in data["publications"])})</span></a>'
+        for group, (heading, _) in GROUPS.items())
+    publications = replace_block(publications, "archive-navigation", navigation)
     by_id = {paper["id"]: paper for paper in data["publications"]}
 
     def status(match):
@@ -177,6 +190,7 @@ def render_outputs(data, bibliography):
 
     home = re.sub(r"<!-- publication-link:([\w-]+) -->.*?<!-- /publication-link -->",
                   project_link, home, flags=re.DOTALL)
+    publications = replace_block(publications, "publication-archive", archive(data, bibliography))
     return {ROOT / "index.html": home, ROOT / "publications/index.html": publications}
 
 
