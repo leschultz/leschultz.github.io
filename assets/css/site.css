@@ -207,6 +207,8 @@ figcaption { color: var(--muted); font: 0.65rem/1.6 var(--mono); }
 .citation-tools pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; border: 1px solid var(--line); user-select: all; }
 .citation-tools button { cursor: pointer; background: transparent; color: var(--teal); border: 1px solid var(--line); padding: 6px 10px; }
 .archive-search { display: grid; gap: 6px; margin-bottom: 30px; font-size: 0.85rem; }
+.search-feedback { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1rem; min-height: 2.5rem; }
+.search-feedback button { font: inherit; color: var(--teal); background: none; border: none; padding: 0.5rem 0; text-decoration: underline; cursor: pointer; }
 .archive-search input { width: 100%; max-width: 40rem; background: var(--white); color: var(--ink); border: 1px solid var(--muted); padding: 10px; font-size: 1rem; }
 @media screen and (prefers-color-scheme: dark) {
   :root {

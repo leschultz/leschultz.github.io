@@ -119,7 +119,13 @@ def main():
             assert not page.locator(".publication-entry:visible").count()
             search.fill("2026 graph neural")
             assert page.locator("#schultz_2026").is_visible()
-            search.fill("")
+            search.fill("Remi metal-organic")
+            assert page.locator("#schultz_2026").is_visible()
+            search.fill("https://doi.org/10.1039/D5TA09133K")
+            assert page.locator(".publication-entry:visible").count() == 1
+            page.get_by_role("button", name="Clear search").click()
+            assert search.input_value() == ""
+            assert search.evaluate("el => el === document.activeElement")
             context.grant_permissions(["clipboard-read", "clipboard-write"])
             paper = page.locator("#schultz_2026")
             paper.get_by_role("button", name="Copy BibTeX").click()

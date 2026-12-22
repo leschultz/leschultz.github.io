@@ -67,12 +67,16 @@ const search = document.querySelector("#paper-search");
 if (search) {
   const controls = search.closest(".archive-search");
   const entries = Array.from(document.querySelectorAll(".publication-entry"));
-  const searchable = entries.map(entry => entry.closest("section").querySelector("h2").textContent.toLowerCase() + " " + Array.from(entry.children)
+  const clear = controls.querySelector("button");
+  const normalize = value => value.toLowerCase().normalize("NFD")
+    .replace(/\p{M}/gu, "").replace(/\p{Pd}/gu, "-")
+    .replace(/https?:\/\/(?:dx\.)?doi\.org\//g, "");
+  const searchable = entries.map(entry => normalize(entry.closest("section").querySelector("h2").textContent + " " + Array.from(entry.children)
     .filter(child => !child.classList.contains("citation-tools"))
-    .map(child => child.textContent).join(" ").toLowerCase());
+    .map(child => child.textContent).join(" ")));
   const sections = document.querySelectorAll(".archive-section");
   const filter = () => {
-    const terms = search.value.toLowerCase().trim().split(/\s+/);
+    const terms = normalize(search.value).trim().split(/\s+/);
     let count = 0;
     for (const [index, entry] of entries.entries()) {
       entry.hidden = !terms.every(term => searchable[index].includes(term));
@@ -85,8 +89,16 @@ if (search) {
       link.querySelector("span").textContent = `(${matches})`;
     }
     document.querySelector(".archive-nav").hidden = !count;
-    controls.querySelector("[role=status]").textContent = `${count} of ${entries.length} records`;
+    clear.hidden = !search.value;
+    controls.querySelector("[role=status]").textContent = count
+      ? `${count} of ${entries.length} records`
+      : "No matches. Try fewer words or a different year.";
   };
+  clear.addEventListener("click", () => {
+    search.value = "";
+    filter();
+    search.focus();
+  });
   controls.hidden = false;
   search.addEventListener("input", filter);
   window.addEventListener("hashchange", () => {
