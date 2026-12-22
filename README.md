@@ -107,7 +107,7 @@ On a minimal Linux host, use `playwright install --with-deps chromium` to instal
 browser system libraries too. Checks cover:
 
 - Three pages at 320, 390, 768, 1024, 1440, and 1920 px.
-- axe WCAG A/AA and best-practice audits in light and dark mode on mobile and desktop.
+- axe WCAG A/AA and best-practice audits with the light theme under both light and dark system preferences on mobile and desktop.
 - Keyboard/menu behavior, Escape, focus on resize, native anchor/history behavior.
 - Deep links and manuscript statuses, search, citation copying, bibliography downloads, no-JavaScript content.
 - Reduced motion, print styling, missing resources, and JavaScript errors.

@@ -72,6 +72,7 @@ def main():
                         page.add_script_tag(content=axe)
                         for scheme in ("dark", "light"):
                             page.emulate_media(color_scheme=scheme)
+                            assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(246, 248, 252)"
                             result = page.evaluate("async () => await axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice']}})")
                             audit = {"route": route, "width": width, "scheme": scheme, "violations": result["violations"]}
                             accessibility.append(audit)
