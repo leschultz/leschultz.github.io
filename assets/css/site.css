@@ -154,6 +154,7 @@ figcaption { color: var(--muted); font: 0.65rem/1.6 var(--mono); }
 .plain-list .detail { font-size: 0.75rem; }
 
 .personal-section { border-top: 1px solid #c1d2e7; margin-top: 64px; padding-top: 40px; }
+.personal-intro { max-width: 68ch; margin-top: 16px; text-wrap: pretty; }
 .personal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: 27px; }
 .personal-grid p { font-size: 0.87rem; color: var(--muted); margin-top: 10px; }
 .personal-grid strong { color: var(--ink); font-weight: 600; }
