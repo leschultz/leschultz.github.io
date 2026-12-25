@@ -58,7 +58,7 @@ def main():
             runtime_errors, bad_responses = [], []
             page.on("pageerror", lambda error: runtime_errors.append(str(error)))
             page.on("response", lambda response: bad_responses.append(f"{response.status}: {response.url}") if response.status >= 400 else None)
-            for route in ("/", "/publications/", "/phd-journey/", "/gallery/", "/404.html"):
+            for route in ("/", "/publications/", "/phd-journey/", "/404.html"):
                 for width in (320, 390, 768, 1024, 1440, 1920):
                     page.set_viewport_size({"width": width, "height": 960})
                     page.goto(base + route, wait_until="networkidle")
@@ -84,18 +84,6 @@ def main():
                                 page.screenshot(path=str(args.screenshots / f"home-viewport-{width}.png"))
 
             page.set_viewport_size({"width": 390, "height": 844})
-            page.goto(base, wait_until="networkidle")
-            page.locator(".gallery-link").click()
-            photos = page.locator(".photos a")
-            photos.first.click()
-            viewer = page.get_by_role("dialog")
-            assert viewer.is_visible()
-            page.keyboard.press("ArrowLeft")
-            assert viewer.locator("img").get_attribute("src") == base + photos.last.get_attribute("href")
-            viewer.get_by_role("button", name="Next").click()
-            assert viewer.locator("img").get_attribute("src") == base + photos.first.get_attribute("href")
-            page.keyboard.press("Escape")
-            assert not viewer.is_visible()
             page.goto(base, wait_until="networkidle")
             menu = page.get_by_role("button", name="Menu")
             nav = page.get_by_role("navigation", name="Main navigation")
@@ -156,9 +144,6 @@ def main():
                 offline_page.goto(base + route, wait_until="networkidle")
                 assert offline_page.get_by_role("navigation", name="Main navigation").is_visible()
                 assert offline_page.locator(".publication-entry, .selected-publication").count() > 0
-            offline_page.goto(base + "/gallery/")
-            offline_page.locator(".photos a").first.click()
-            assert offline_page.url.endswith(".webp")
             no_js.close()
 
             page.set_viewport_size({"width": 1440, "height": 960})
@@ -175,7 +160,7 @@ def main():
     finally:
         server.shutdown()
         server.server_close()
-    print(f"Browser checks passed: 30 responsive layouts; {len(accessibility)} axe audits; keyboard/menu/history; deep links; search; citation copy and download; no-JS; reduced motion; print; no resource or JS errors.")
+    print(f"Browser checks passed: 24 responsive layouts; {len(accessibility)} axe audits; keyboard/menu/history; deep links; search; citation copy and download; no-JS; reduced motion; print; no resource or JS errors.")
 
 
 if __name__ == "__main__":

@@ -368,31 +368,3 @@ figcaption { color: var(--muted); font: 0.65rem/1.6 var(--mono); }
   .journey { font-size: 11pt; padding: 0; max-width: none; }
   .journey figure, .journey footer { display: none; }
 }
-
-/* Personal gallery */
-.gallery-link { display: grid; gap: 14px; margin-top: 32px; }
-.gallery-strip, .photos { display: grid; gap: clamp(8px, 1.25vw, 20px); }
-.gallery-strip { grid-template-columns: repeat(3, 1fr); }
-.gallery-strip img, .photos img { width: 100%; height: 100%; object-fit: cover; }
-.gallery-heading { padding-block: clamp(32px, 5vw, 72px); }
-.gallery-heading a { font-size: 0.9rem; }
-.gallery-heading h1 { font-size: clamp(2.65rem, 6vw, 5rem); line-height: 1.1; letter-spacing: -0.05em; margin: 24px 0 14px; }
-.gallery-heading p { color: var(--muted); }
-.photos { grid-template-columns: repeat(12, minmax(0, 1fr)); margin-bottom: 60px; }
-.photos a { grid-column: span 4; aspect-ratio: 4/3; }
-.photos a:first-child { grid-area: span 2 / span 8; aspect-ratio: auto; min-height: 0; }
-.photos a:where(:nth-child(n+7):nth-child(-n+10)) { grid-column: span 3; aspect-ratio: 3/4; }
-.photos a:nth-last-child(-n+4) { grid-column: span 3; }
-.photos a:hover, .gallery-link:hover img { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (max-width: 720px) {
-  .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .photos a:nth-child(n) { grid-area: auto; }
-  .photos a:first-child, .photos a:nth-child(6), .photos a:nth-child(11) { grid-column: 1 / -1; }
-}
-html:has(.viewer[open]) { overflow: hidden; }
-.viewer { width: min(96vw, 1440px); max-width: none; max-height: none; border: none; padding: 0; color: var(--ink); background: var(--paper); }
-.viewer::backdrop { background: rgb(20 43 73 / 55%); }
-.viewer img { width: 100%; height: calc(94dvh - 112px); object-fit: contain; touch-action: pan-y pinch-zoom; }
-.viewer-bar, .viewer-controls { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; font-size: 0.9rem; }
-.viewer button { background: var(--white); color: var(--accent); border: 1px solid var(--line); min-height: 44px; padding: 0 14px; cursor: pointer; }
-.viewer button:hover { color: white; background: var(--accent); }
