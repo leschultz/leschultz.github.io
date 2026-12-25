@@ -141,6 +141,7 @@ figcaption { color: var(--muted); font: 0.65rem/1.6 var(--mono); }
 .timeline-date { display: block; font: 0.65rem/1.7 var(--mono); color: var(--accent); margin-bottom: 5px; }
 .timeline p, .education-list p { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
 .education-list { list-style: none; padding: 0; margin: 0; }
+.education-list + h3 { margin-top: 26px; margin-bottom: 0; }
 .education-list li { display: grid; grid-template-columns: 48px 1fr; gap: 17px; padding: 16px 0; border-top: 1px solid #c1d2e7; }
 .education-list .timeline-date { margin-top: 3px; }
 .education-list .detail { font-size: 0.75rem; }
@@ -347,4 +348,22 @@ figcaption { color: var(--muted); font: 0.65rem/1.6 var(--mono); }
   .profile img { max-height: 200px; }
   .button { background: white; color: black; border-color: black; }
   a { text-decoration: none; }
+}
+
+/* Personal essay */
+.journey-link { display: grid; gap: 5px; margin-top: 24px; padding: 20px 0; border-block: 1px solid var(--line); text-decoration: none; }
+.journey-link > :nth-child(2) { font: 1.65rem/1.25 var(--serif); }
+.journey-link:hover > :nth-child(2) { text-decoration: underline; }
+.journey-link > :last-child { color: var(--muted); font-size: 0.9rem; }
+.journey { max-width: 700px; margin: auto; padding-block: clamp(36px, 6vw, 88px); font: clamp(1.08rem, 1rem + 0.3vw, 1.22rem)/1.75 var(--serif); }
+.journey h1 { font-size: clamp(2.85rem, 6vw, 5rem); line-height: 1.06; letter-spacing: -0.05em; margin: 16px 0 24px; }
+.journey-lead { font-size: 1.25em; line-height: 1.5; }
+.journey figure { margin: 1.8em 0; }
+.journey img { width: 100%; }
+.journey figcaption, .journey footer { font: 0.88rem/1.55 var(--sans); color: var(--muted); padding-top: 12px; }
+.journey h2 { font-size: 1.85em; margin: 1.5em 0 0.55em; break-after: avoid; }
+.journey footer { margin-top: 3em; padding-top: 24px; border-top: 1px solid var(--line); }
+@media print {
+  .journey { font-size: 11pt; padding: 0; max-width: none; }
+  .journey figure, .journey footer { display: none; }
 }

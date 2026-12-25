@@ -58,7 +58,7 @@ def main():
             runtime_errors, bad_responses = [], []
             page.on("pageerror", lambda error: runtime_errors.append(str(error)))
             page.on("response", lambda response: bad_responses.append(f"{response.status}: {response.url}") if response.status >= 400 else None)
-            for route in ("/", "/publications/", "/404.html"):
+            for route in ("/", "/publications/", "/phd-journey/", "/404.html"):
                 for width in (320, 390, 768, 1024, 1440, 1920):
                     page.set_viewport_size({"width": width, "height": 960})
                     page.goto(base + route, wait_until="networkidle")
@@ -160,7 +160,7 @@ def main():
     finally:
         server.shutdown()
         server.server_close()
-    print(f"Browser checks passed: 18 responsive layouts; {len(accessibility)} axe audits; keyboard/menu/history; deep links; search; citation copy and download; no-JS; reduced motion; print; no resource or JS errors.")
+    print(f"Browser checks passed: 24 responsive layouts; {len(accessibility)} axe audits; keyboard/menu/history; deep links; search; citation copy and download; no-JS; reduced motion; print; no resource or JS errors.")
 
 
 if __name__ == "__main__":

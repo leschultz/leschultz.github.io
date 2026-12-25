@@ -57,7 +57,7 @@ class Document(HTMLParser):
 
 def main():
     subprocess.run([sys.executable, str(ROOT / "scripts/render_publications.py"), "--check"], check=True)
-    documents = {path.resolve(): Document(path) for path in (ROOT / "index.html", ROOT / "publications/index.html", ROOT / "404.html")}
+    documents = {path.resolve(): Document(path) for path in (ROOT / "index.html", ROOT / "publications/index.html", ROOT / "phd-journey/index.html", ROOT / "404.html")}
     errors = []
     for path, doc in documents.items():
         label = str(path.relative_to(ROOT))
