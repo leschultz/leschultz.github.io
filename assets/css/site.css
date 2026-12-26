@@ -159,6 +159,25 @@ figcaption { color: var(--muted); font: 0.65rem/1.6 var(--mono); }
 .personal-grid p { font-size: 0.87rem; color: var(--muted); margin-top: 10px; }
 .personal-grid strong { color: var(--ink); font-weight: 600; }
 .personal-grid .text-link { margin-top: 12px; }
+.fastfetch { margin-top: 24px; }
+.fastfetch summary { cursor: pointer; color: var(--accent); font-weight: 600; width: fit-content; }
+.fastfetch summary:hover { text-decoration: underline; }
+.terminal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding: clamp(12px, 3vw, 32px);
+  margin-top: 14px;
+  border-radius: 10px;
+  background: #10233c;
+  color: #f6f8fc;
+  font: 0.875rem/1.55 var(--mono);
+  overflow-wrap: anywhere;
+}
+.terminal code { width: 100%; font: inherit; color: #95ebc1; }
+.terminal pre { margin: 0 auto; color: #80bdff; font: clamp(9px, 2.75vw, 14px)/1.15 var(--mono); }
+.terminal ul { flex: 1 1 54ch; padding: 0; margin: 0; list-style: none; }
+.terminal b { color: #99ceff; }
 .personal-fun-fact { border-top: 1px solid #c1d2e7; color: var(--muted); font-size: 0.87rem; margin-top: 32px; padding-top: 22px; max-width: 90ch; }
 
 .contact-section { background: var(--white); border-top: 1px solid var(--line); }

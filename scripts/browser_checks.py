@@ -68,6 +68,13 @@ def main():
                     page.wait_for_function("Array.from(document.images).every(i => i.complete)")
                     page.evaluate("window.scrollTo(0, 0)")
                     assert_layout(page, width)
+                    if route == "/":
+                        summary = page.locator(".fastfetch summary")
+                        summary.click()
+                        assert page.get_by_text("AMD Ryzen", exact=False).is_visible()
+                        assert_layout(page, width)
+                        summary.click()
+                        page.evaluate("window.scrollTo(0, 0)")
                     if width in (390, 1440):
                         page.add_script_tag(content=axe)
                         for scheme in ("dark", "light"):
